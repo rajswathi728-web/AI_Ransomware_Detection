@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Doctor Login</title>
+<style>
+body { background:#f4f6fb; font-family:Arial; text-align:center; padding-top:100px;}
+input,button{padding:10px; margin:10px; border-radius:8px;}
+button{background:#ffc107; color:black; border:none; cursor:pointer;}
+</style>
+<script>
+function login() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+    if(user && pass){
+        window.location.href="doctor.html";
+    } else { alert("Enter username and password"); }
+}
+</script>
+</head>
+<body>
+<h2>Doctor Login</h2>
+<input id="username" placeholder="Username"><br>
+<input id="password" type="password" placeholder="Password"><br>
+<button onclick="login()">Login</button>
+</body>
+</html>

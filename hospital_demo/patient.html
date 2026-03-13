@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Portal</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #f4f6fb;
+            color: black;
+        }
+        h1 {
+            background: #1f4e79;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        .form-container{
+            margin: 30px auto;
+            width: 50%;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #ffffff;
+            box-shadow: 0px 0px 10px #ccc;
+        }
+        input, select{
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button{
+            background-color: #1f4e79;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover{
+            background-color: #007bff;
+        }
+        .confirmation{
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: #28a745;
+            color: white;
+            font-weight: bold;
+            display: none; /* hidden by default */
+        }
+    </style>
+</head>
+<body>
+
+<h1>Patient Appointment Booking</h1>
+
+<div class="form-container">
+    <label for="patientName">Your Name:</label>
+    <input type="text" id="patientName" placeholder="Enter your name">
+
+    <label for="doctorName">Select Doctor:</label>
+    <select id="doctorName">
+        <option value="Dr. John Smith">Dr. John Smith</option>
+        <option value="Dr. Emily Davis">Dr. Emily Davis</option>
+        <option value="Dr. Michael Brown">Dr. Michael Brown</option>
+    </select>
+
+    <label for="appointmentDate">Appointment Date:</label>
+    <input type="date" id="appointmentDate">
+
+    <button onclick="bookAppointment()">Book Appointment</button>
+
+    <div class="confirmation" id="confirmationMsg"></div>
+</div>
+
+<script>
+function bookAppointment(){
+    const patient = document.getElementById("patientName").value;
+    const doctor = document.getElementById("doctorName").value;
+    const date = document.getElementById("appointmentDate").value;
+
+    if(!patient || !date){
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    // Here you can also send data to backend if needed
+
+    const msg = `✅ Appointment booked successfully! <br>
+                 Patient: <b>${patient}</b> <br>
+                 Doctor: <b>${doctor}</b> <br>
+                 Date: <b>${date}</b>`;
+    
+    const confirmationDiv = document.getElementById("confirmationMsg");
+    confirmationDiv.innerHTML = msg;
+    confirmationDiv.style.display = "block";
+
+    // Optionally clear form
+    // document.getElementById("patientName").value = "";
+    // document.getElementById("appointmentDate").value = "";
+}
+</script>
+
+</body>
+</html>

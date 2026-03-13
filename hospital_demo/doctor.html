@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Doctor Dashboard</title>
+<style>
+body {font-family:Arial;}
+h1 {background:#dc3545;color:white;padding:15px;text-align:center;}
+table {width:100%;border-collapse:collapse;margin-top:20px;}
+th, td {border:1px solid #ddd;padding:8px;text-align:center;}
+th {background:#28a745;color:white;}
+button {padding:5px 10px;background:#ffc107;color:black;border:none;border-radius:5px;cursor:pointer;}
+button:hover {background:#e0a800;}
+</style>
+</head>
+<body>
+
+<h1>👩‍⚕️ Doctor Dashboard</h1>
+
+<table id="patientTable">
+<tr><th>ID</th><th>Name</th><th>Diagnosis</th><th>Device</th><th>Record Modified</th><th>Update</th></tr>
+</table>
+
+<script>
+async function loadPatients(){
+    const response = await fetch("http://localhost:5000/get_patients");
+    const patients = await response.json();
+    let table = document.getElementById("patientTable");
+    table.innerHTML = "<tr><th>ID</th><th>Name</th><th>Diagnosis</th><th>Device</th><th>Record Modified</th><th>Update</th></tr>";
+
+    patients.forEach(p => {
+        let row = table.insertRow();
+        row.insertCell(0).innerText = p.id;
+        row.insertCell(1).innerText = p.name;
+        row.insertCell(2).innerText = p.diagnosis;
+        row.insertCell(3).innerText = p.device;
+        row.insertCell(4).innerText = p.record_modified_at;
+        let btn = row.insertCell(5);
+        btn.innerHTML = `<button onclick="updateDiagnosis(${p.id})">Update</button>`;
+    });
+}
+
+async function updateDiagnosis(rowId){
+    let newDiagnosis = prompt("Enter new diagnosis:");
+    if(newDiagnosis && newDiagnosis.trim() !== ""){
+        const response = await fetch("http://localhost:5000/update_patient", {
+            method:"POST",
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify({id: rowId, diagnosis: newDiagnosis})
+        });
+        const data = await response.json();
+        alert("✅ Diagnosis updated!");
+        loadPatients(); // refresh table
+    }
+}
+
+window.onload = loadPatients;
+</script>
+
+</body>
+</html>

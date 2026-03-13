@@ -1,0 +1,11 @@
+timestamp,patient_id,device,action
+2026-03-13 15:45,5,Lab_PC,Malware Infection
+2026-03-13 18:01:07.142887,2,Radiology_PC,Malware
+2026-03-13 18:01:16.463399,6,Lab_PC,Malware
+2026-03-13 18:01:34.641372,20,Lab_PC,Malware
+2026-03-13 18:01:37.918638,11,Radiology_PC,Malware
+2026-03-13 21:01:07.617636,3,Lab_PC,Malware
+2026-03-13 21:54:10.401988,4,PC1,Malware
+2026-03-13 22:05:09.048233,3,Radiology_PC,Malware
+2026-03-13 22:10:28.568290,11,PC3,Malware
+2026-03-13 22:26:30.511557,1,PC2,Malware

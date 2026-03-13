@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Appointments - SPS Hospital</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f6fb;
+            margin: 0;
+            padding: 0;
+        }
+        h1 {
+            background: #1f4e79;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            background-color: #ffc107;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.3);
+        }
+        input, select {
+            width: 95%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #1f4e79;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #007bff;
+        }
+        .appointments {
+            margin-top: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #6f42c1;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📅 Patient Appointment Booking</h1>
+
+<div class="container">
+    <h2>Book an Appointment</h2>
+    <form id="appointmentForm">
+        <input type="text" id="patientName" placeholder="Your Name" required><br>
+        <input type="text" id="patientAge" placeholder="Your Age" required><br>
+        <select id="doctorSelect" required>
+            <option value="">Select Doctor</option>
+            <option>Dr. John Smith</option>
+            <option>Dr. Emily Davis</option>
+            <option>Dr. Michael Johnson</option>
+        </select><br>
+        <input type="date" id="appointmentDate" required><br>
+        <button type="submit">Book Appointment</button>
+    </form>
+
+    <div class="appointments">
+        <h2>Scheduled Appointments</h2>
+        <table id="appointmentsTable">
+            <thead>
+                <tr>
+                    <th>Patient Name</th>
+                    <th>Age</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Appointments will appear here -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+const form = document.getElementById("appointmentForm");
+const tableBody = document.getElementById("appointmentsTable").querySelector("tbody");
+
+// Load appointments from localStorage
+let appointments = JSON.parse(localStorage.getItem("appointments") || "[]");
+appointments.forEach(a => addAppointmentRow(a));
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const appointment = {
+        name: document.getElementById("patientName").value,
+        age: document.getElementById("patientAge").value,
+        doctor: document.getElementById("doctorSelect").value,
+        date: document.getElementById("appointmentDate").value
+    };
+
+    appointments.push(appointment);
+    localStorage.setItem("appointments", JSON.stringify(appointments));
+
+    addAppointmentRow(appointment);
+    form.reset();
+    alert("✅ Appointment booked successfully!");
+});
+
+function addAppointmentRow(a){
+    const row = document.createElement("tr");
+    row.innerHTML = `<td>${a.name}</td><td>${a.age}</td><td>${a.doctor}</td><td>${a.date}</td>`;
+    tableBody.appendChild(row);
+}
+</script>
+
+</body>
+</html>

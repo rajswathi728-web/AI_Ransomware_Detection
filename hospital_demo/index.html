@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hospital Portal</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6fb;
+    margin: 0;
+    padding: 0;
+    color: black;
+  }
+
+  h1 {
+    text-align: center;
+    background-color: #1f4e79;
+    color: white;
+    padding: 20px;
+    margin: 0;
+  }
+
+  .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+    gap: 40px;
+  }
+
+  .card {
+    width: 220px;
+    height: 180px;
+    border-radius: 15px;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-align: center;
+  }
+
+  .card:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 0px 20px rgba(0,0,0,0.4);
+  }
+
+  .patients { background-color: #007bff; }
+  .doctor { background-color: #28a745; }
+  .cyber { background-color: #dc3545; }
+
+</style>
+</head>
+<body>
+
+<h1>🏥 SPS Hospital Portal</h1>
+
+<div class="container">
+  <div class="card patients" onclick="goToPage('patient')">Patients</div>
+  <div class="card doctor" onclick="goToPage('doctor')">Doctor</div>
+  <div class="card cyber" onclick="goToPage('cyber')">Cyber Team</div>
+</div>
+
+<script>
+function goToPage(type) {
+    if(type === 'patient') {
+        window.location.href = 'patient.html';
+    } else if(type === 'doctor') {
+        window.location.href = 'doctor_login.html';
+    } else if(type === 'cyber') {
+        window.location.href = 'cyber_login.html';
+    }
+}
+</script>
+
+</body>
+</html>
